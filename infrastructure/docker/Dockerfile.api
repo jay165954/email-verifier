@@ -1,0 +1,42 @@
+# Stage 1: Build binary
+FROM golang:1.23-alpine AS builder
+
+WORKDIR /app
+
+# Install build dependencies
+RUN apk add --no-cache git ca-certificates tzdata
+
+# Copy dependency manifests
+COPY backend/go.mod backend/go.sum* ./
+RUN go mod download && go mod verify
+
+# Copy source code
+COPY backend/ ./
+
+# Build optimized static binary
+RUN CGO_ENABLED=0 GOOS=linux go build \
+    -ldflags="-w -s -extldflags '-static'" \
+    -trimpath \
+    -o /bin/api ./cmd/api
+
+# Stage 2: Minimal, hardened runtime image
+FROM alpine:3.20
+
+# Install runtime dependencies (ca-certificates for HTTPS/TLS, tzdata for timestamps)
+RUN apk --no-cache add ca-certificates tzdata wget && \
+    addgroup -g 1001 -S appgroup && \
+    adduser -u 1001 -S appuser -G appgroup
+
+WORKDIR /app
+COPY --from=builder /bin/api /app/api
+RUN chown -R appuser:appgroup /app
+
+USER appuser
+
+EXPOSE 8080
+
+# Native health check probing /health endpoint
+HEALTHCHECK --interval=15s --timeout=3s --start-period=5s --retries=3 \
+    CMD wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/health || exit 1
+
+ENTRYPOINT ["/app/api"]

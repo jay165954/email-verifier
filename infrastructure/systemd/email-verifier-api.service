@@ -1,0 +1,16 @@
+[Unit]
+Description=Email Verifier Pro REST API Service
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/email-verifier-pro/backend
+ExecStart=/opt/email-verifier-pro/backend/bin/api
+Restart=always
+RestartSec=5s
+EnvironmentFile=/opt/email-verifier-pro/.env
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

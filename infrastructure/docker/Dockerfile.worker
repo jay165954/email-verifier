@@ -1,0 +1,35 @@
+# Stage 1: Build binary
+FROM golang:1.23-alpine AS builder
+
+WORKDIR /app
+
+# Install build dependencies
+RUN apk add --no-cache git ca-certificates tzdata
+
+# Copy dependency manifests
+COPY worker/go.mod worker/go.sum* ./
+RUN go mod download && go mod verify
+
+# Copy source code
+COPY worker/ ./
+
+# Build optimized static binary
+RUN CGO_ENABLED=0 GOOS=linux go build \
+    -ldflags="-w -s -extldflags '-static'" \
+    -trimpath \
+    -o /bin/worker ./cmd/worker
+
+# Stage 2: Minimal, hardened runtime image
+FROM alpine:3.20
+
+RUN apk --no-cache add ca-certificates tzdata && \
+    addgroup -g 1001 -S appgroup && \
+    adduser -u 1001 -S appuser -G appgroup
+
+WORKDIR /app
+COPY --from=builder /bin/worker /app/worker
+RUN chown -R appuser:appgroup /app
+
+USER appuser
+
+ENTRYPOINT ["/app/worker"]

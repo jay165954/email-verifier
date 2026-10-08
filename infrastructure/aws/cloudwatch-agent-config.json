@@ -1,0 +1,82 @@
+﻿{
+  "agent": {
+    "metrics_collection_interval": 60,
+    "run_as_user": "root"
+  },
+  "logs": {
+    "logs_collected": {
+      "files": {
+        "collect_list": [
+          {
+            "file_path": "/var/log/email-verifier-pro/api.log",
+            "log_group_name": "/aws/ec2/email-verifier-pro/api",
+            "log_stream_name": "{instance_id}-api",
+            "timezone": "UTC",
+            "timestamp_format": "%Y-%m-%dT%H:%M:%SZ"
+          },
+          {
+            "file_path": "/var/log/email-verifier-pro/worker.log",
+            "log_group_name": "/aws/ec2/email-verifier-pro/worker",
+            "log_stream_name": "{instance_id}-worker",
+            "timezone": "UTC",
+            "timestamp_format": "%Y-%m-%dT%H:%M:%SZ"
+          },
+          {
+            "file_path": "/var/log/nginx/verifier_access.log",
+            "log_group_name": "/aws/ec2/email-verifier-pro/nginx-access",
+            "log_stream_name": "{instance_id}-nginx-access",
+            "timezone": "UTC"
+          },
+          {
+            "file_path": "/var/log/nginx/verifier_error.log",
+            "log_group_name": "/aws/ec2/email-verifier-pro/nginx-error",
+            "log_stream_name": "{instance_id}-nginx-error",
+            "timezone": "UTC"
+          }
+        ]
+      }
+    }
+  },
+  "metrics": {
+    "namespace": "EmailVerifierPro/EC2",
+    "metrics_collected": {
+      "cpu": {
+        "measurement": [
+          "cpu_usage_idle",
+          "cpu_usage_iowait",
+          "cpu_usage_user",
+          "cpu_usage_system"
+        ],
+        "metrics_collection_interval": 60,
+        "totalcpu": true
+      },
+      "mem": {
+        "measurement": [
+          "mem_used_percent",
+          "mem_available",
+          "mem_total"
+        ],
+        "metrics_collection_interval": 60
+      },
+      "disk": {
+        "measurement": [
+          "used_percent",
+          "inodes_free"
+        ],
+        "metrics_collection_interval": 60,
+        "resources": [
+          "/"
+        ]
+      },
+      "net": {
+        "measurement": [
+          "bytes_sent",
+          "bytes_recv",
+          "drop_in",
+          "drop_out"
+        ],
+        "metrics_collection_interval": 60
+      }
+    }
+  }
+}

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JayVerify Pro | Real-Time Email Verification Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            },
+            surface: {
+              DEFAULT: '#0f172a',
+              card: '#1e293b',
+              border: '#334155',
+              hover: '#283548'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body class="bg-[#0b0f19] text-slate-100 min-h-screen font-sans antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Ambient Glow Background -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-emerald-500/10 blur-[130px] rounded-full"></div>
+    <div class="absolute top-1/3 -left-40 w-[450px] h-[450px] bg-blue-600/10 blur-[140px] rounded-full"></div>
+    <div class="absolute top-2/3 -right-40 w-[450px] h-[450px] bg-indigo-600/10 blur-[140px] rounded-full"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="border-b border-slate-800/80 backdrop-blur-md sticky top-0 z-50 bg-[#0b0f19]/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/20 text-white font-black text-xl">
+          <i data-lucide="shield-check" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">JayVerify</span>
+            <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Pro Engine</span>
+          </div>
+          <p class="text-xs text-slate-400 hidden sm:block">ZeroBounce & Hunter.io Alternative</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1 bg-slate-900/90 p-1.5 rounded-xl border border-slate-800">
+        <button id="tab-single-btn" onclick="switchTab('single')" class="tab-btn active px-4 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-2 text-white bg-slate-800 shadow-sm">
+          <i data-lucide="zap" class="w-4 h-4 text-emerald-400"></i>
+          <span>Single Check</span>
+        </button>
+        <button id="tab-bulk-btn" onclick="switchTab('bulk')" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-2 text-slate-400 hover:text-white">
+          <i data-lucide="layers" class="w-4 h-4 text-blue-400"></i>
+          <span>Bulk CSV</span>
+        </button>
+        <button id="tab-api-btn" onclick="switchTab('api')" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-2 text-slate-400 hover:text-white">
+          <i data-lucide="code-2" class="w-4 h-4 text-purple-400"></i>
+          <span>Developer API</span>
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="toggleEngineModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 text-xs text-slate-300 transition-all">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-emerald-400"></i>
+          <span id="active-engine-label">Engine: Smart Native</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: SINGLE EMAIL VERIFIER -->
+    <!-- ========================================== -->
+    <section id="tab-single" class="tab-content transition-all duration-300">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-3">
+          Real-Time <span class="bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">Email Verification</span>
+        </h1>
+        <p class="text-slate-400 text-sm sm:text-base">
+          Validate email deliverability instantly with RFC syntax, DNS MX records, disposable blocklists, and SMTP mailbox handshake.
+        </p>
+      </div>
+
+      <!-- Search Card -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3 sm:p-4 shadow-2xl shadow-black/40 backdrop-blur-xl mb-6">
+        <form id="single-verify-form" onsubmit="handleSingleVerify(event)" class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+              <i data-lucide="mail" class="w-5 h-5"></i>
+            </div>
+            <input 
+              type="text" 
+              id="single-email-input" 
+              placeholder="Enter email to verify (e.g. name@company.com)..." 
+              autocomplete="email"
+              required
+              class="w-full bg-slate-950/70 border border-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-white pl-11 pr-4 py-3.5 rounded-xl outline-none text-sm transition-all placeholder:text-slate-500"
+            />
+          </div>
+          <button 
+            type="submit" 
+            id="verify-submit-btn"
+            class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-semibold px-6 py-3.5 rounded-xl text-sm transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 active:scale-[0.98]">
+            <span id="btn-text">Verify Email</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+
+        <!-- Quick Test Chips -->
+        <div class="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+          <span class="font-medium text-slate-500 flex items-center gap-1">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Try sample:
+          </span>
+          <button type="button" onclick="setSampleEmail('support@google.com')" class="px-2.5 py-1 rounded-md bg-slate-800/80 hover:bg-slate-700 hover:text-white transition-colors border border-slate-700/50">support@google.com</button>
+          <button type="button" onclick="setSampleEmail('test@mailinator.com')" class="px-2.5 py-1 rounded-md bg-slate-800/80 hover:bg-slate-700 hover:text-white transition-colors border border-slate-700/50 text-amber-300/90">test@mailinator.com (Disposable)</button>
+          <button type="button" onclick="setSampleEmail('alex@gmai.com')" class="px-2.5 py-1 rounded-md bg-slate-800/80 hover:bg-slate-700 hover:text-white transition-colors border border-slate-700/50 text-purple-300/90">alex@gmai.com (Typo)</button>
+          <button type="button" onclick="setSampleEmail('fakeuser123@nonexistent-domain-99.com')" class="px-2.5 py-1 rounded-md bg-slate-800/80 hover:bg-slate-700 hover:text-white transition-colors border border-slate-700/50 text-rose-300/90">fake@nonexistent.com</button>
+        </div>
+      </div>
+
+      <!-- Verification Steps Animation Loader (Hidden initially) -->
+      <div id="verification-loader" class="hidden bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 mb-6">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-5 h-5 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
+            <span class="text-sm font-semibold text-white">Running Multi-Step Verification Checks...</span>
+          </div>
+          <span id="loader-timer" class="text-xs font-mono text-slate-400">0.0s</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="p-2.5 rounded-lg bg-slate-950/50 border border-slate-800 flex items-center gap-2 text-slate-300">
+            <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Syntax & RFC
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-950/50 border border-slate-800 flex items-center gap-2 text-slate-300">
+            <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> DNS & MX Records
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-950/50 border border-slate-800 flex items-center gap-2 text-slate-300">
+            <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Disposable Blacklist
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-950/50 border border-slate-800 flex items-center gap-2 text-slate-300">
+            <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Mailbox SMTP Ping
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Card (Hidden initially) -->
+      <div id="single-result-card" class="hidden space-y-6">
+        
+        <!-- Status Hero Banner -->
+        <div id="result-hero" class="relative overflow-hidden rounded-2xl border p-6 sm:p-8 backdrop-blur-xl bg-slate-900/90 border-slate-800 shadow-2xl">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            
+            <div class="space-y-2">
+              <div class="flex items-center gap-3">
+                <span id="result-status-badge" class="px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-wider">
+                  VALID
+                </span>
+                <span id="result-email-title" class="text-xl sm:text-2xl font-bold text-white tracking-tight break-all font-mono">
+                  email@example.com
+                </span>
+              </div>
+              <p id="result-reason" class="text-sm text-slate-300">
+                Email address is valid and ready to receive mail.
+              </p>
+
+              <!-- Typo Suggestion Banner -->
+              <div id="typo-banner" class="hidden mt-3 p-3 rounded-xl bg-purple-500/10 border border-purple-500/30 text-xs flex items-center justify-between gap-4">
+                <div class="flex items-center gap-2 text-purple-300">
+                  <i data-lucide="help-circle" class="w-4 h-4 text-purple-400 flex-shrink-0"></i>
+                  <span>Did you mean: <strong id="typo-suggested-email" class="text-white underline underline-offset-2">user@gmail.com</strong>?</span>
+                </div>
+                <button type="button" onclick="applyTypoSuggestion()" class="px-3 py-1 rounded-md bg-purple-600 hover:bg-purple-500 text-white font-medium transition-colors">
+                  Check this instead
+                </button>
+              </div>
+            </div>
+
+            <!-- Deliverability Score Gauge -->
+            <div class="flex items-center gap-4 self-center sm:self-auto bg-slate-950/60 p-4 rounded-xl border border-slate-800">
+              <div class="relative w-16 h-16 flex items-center justify-center">
+                <svg class="w-16 h-16 -rotate-90" viewBox="0 0 36 36">
+                  <path class="text-slate-800" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path id="score-circle" class="text-emerald-500 transition-all duration-700 ease-out" stroke-dasharray="85, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+                <span id="score-text" class="absolute text-lg font-extrabold text-white">85%</span>
+              </div>
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Deliverability</div>
+                <div id="score-label" class="text-sm font-semibold text-emerald-400">High Quality</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Detailed Breakdown Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          
+          <!-- Syntax Check -->
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> RFC Syntax
+              </span>
+              <span id="detail-syntax" class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/10 text-emerald-400">PASS</span>
+            </div>
+            <p class="text-xs text-slate-400">Standard RFC-5322 structure, valid domain & length.</p>
+          </div>
+
+          <!-- DNS / MX Records -->
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="server" class="w-4 h-4 text-blue-400"></i> MX Records
+              </span>
+              <span id="detail-mx" class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/10 text-emerald-400">FOUND</span>
+            </div>
+            <p id="detail-mx-host" class="text-xs text-slate-300 font-mono truncate">mx.google.com</p>
+          </div>
+
+          <!-- Mailbox SMTP Ping -->
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="inbox" class="w-4 h-4 text-purple-400"></i> SMTP Mailbox
+              </span>
+              <span id="detail-smtp" class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/10 text-emerald-400">ACTIVE</span>
+            </div>
+            <p id="detail-smtp-msg" class="text-xs text-slate-400">Mailbox existence confirmed.</p>
+          </div>
+
+          <!-- Disposable Email -->
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="trash-2" class="w-4 h-4 text-rose-400"></i> Disposable / Temp
+              </span>
+              <span id="detail-disposable" class="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-800 text-slate-300">NO</span>
+            </div>
+            <p class="text-xs text-slate-400">Not listed in 50,000+ burner domain blocklists.</p>
+          </div>
+
+          <!-- Role-based Address -->
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="users" class="w-4 h-4 text-amber-400"></i> Role-Based Account
+              </span>
+              <span id="detail-role" class="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-800 text-slate-300">NO</span>
+            </div>
+            <p class="text-xs text-slate-400">Personal inbox (Not a generic admin/support inbox).</p>
+          </div>
+
+          <!-- Catch-All Domain -->
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="filter" class="w-4 h-4 text-cyan-400"></i> Catch-All Server
+              </span>
+              <span id="detail-catchall" class="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-800 text-slate-300">NO</span>
+            </div>
+            <p class="text-xs text-slate-400">Mail server rejects unassigned mailboxes.</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- TAB 2: BULK CSV VERIFIER -->
+    <!-- ========================================== -->
+    <section id="tab-bulk" class="tab-content hidden transition-all duration-300">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-3">
+          Bulk <span class="bg-gradient-to-r from-blue-400 to-indigo-300 bg-clip-text text-transparent">CSV Verification</span>
+        </h1>
+        <p class="text-slate-400 text-sm sm:text-base">
+          Upload your email list (CSV or TXT). We'll clean invalid addresses, remove disposable burners, and generate an enriched deliverability report.
+        </p>
+      </div>
+
+      <!-- Upload Dropzone -->
+      <div class="bg-slate-900/90 border-2 border-dashed border-slate-800 hover:border-blue-500/50 rounded-2xl p-8 text-center transition-all cursor-pointer backdrop-blur-xl mb-6" id="dropzone" onclick="document.getElementById('csv-file-input').click()">
+        <input type="file" id="csv-file-input" accept=".csv,.txt" class="hidden" onchange="handleFileSelected(event)">
+        
+        <div class="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400 mx-auto flex items-center justify-center mb-4">
+          <i data-lucide="upload-cloud" class="w-8 h-8"></i>
+        </div>
+        
+        <h3 class="text-lg font-bold text-white mb-1">Click to upload or drag & drop CSV</h3>
+        <p class="text-xs text-slate-400 mb-4">Supports CSV and TXT files with an "email" column.</p>
+        
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-300">
+          <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-400"></i>
+          <span id="selected-file-name">No file selected</span>
+        </div>
+      </div>
+
+      <!-- Bulk Options & Actions -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-900/60 border border-slate-800 p-4 rounded-xl mb-8">
+        <div class="flex items-center gap-2">
+          <a href="/api/sample-csv" class="text-xs text-blue-400 hover:text-blue-300 flex items-center gap-1 underline underline-offset-2">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Download sample test CSV
+          </a>
+        </div>
+        <button 
+          id="bulk-start-btn" 
+          onclick="startBulkVerification()" 
+          disabled
+          class="w-full sm:w-auto px-6 py-2.5 rounded-xl font-semibold text-sm bg-blue-600 hover:bg-blue-500 disabled:opacity-40 disabled:hover:bg-blue-600 text-white transition-all shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2">
+          <i data-lucide="play" class="w-4 h-4"></i> Start List Cleaning
+        </button>
+      </div>
+
+      <!-- Bulk Progress & Results Card (Hidden initially) -->
+      <div id="bulk-progress-card" class="hidden bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-xl shadow-2xl space-y-6">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-xl font-bold text-white">Verification Status</h3>
+              <span id="bulk-status-pill" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-blue-500/20 text-blue-400 animate-pulse">PROCESSING</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">Real-time batch cleaning in progress...</p>
+          </div>
+
+          <button 
+            id="bulk-download-btn" 
+            onclick="downloadBulkCsv()" 
+            class="hidden px-5 py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white transition-all shadow-lg shadow-emerald-500/25 flex items-center gap-2">
+            <i data-lucide="download" class="w-4 h-4"></i> Download Cleaned CSV
+          </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div>
+          <div class="flex justify-between text-xs font-mono text-slate-400 mb-2">
+            <span id="bulk-processed-count">0 / 0 Processed</span>
+            <span id="bulk-percent-text">0%</span>
+          </div>
+          <div class="w-full bg-slate-950 h-3 rounded-full overflow-hidden border border-slate-800">
+            <div id="bulk-progress-bar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-400 transition-all duration-300 w-0"></div>
+          </div>
+        </div>
+
+        <!-- Metric Badges -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+          <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800">
+            <div class="text-xs text-slate-400 font-medium">Total Emails</div>
+            <div id="metric-total" class="text-2xl font-black text-white mt-1">0</div>
+          </div>
+          <div class="bg-emerald-950/20 p-4 rounded-xl border border-emerald-900/30">
+            <div class="text-xs text-emerald-400 font-medium">Deliverable (Valid)</div>
+            <div id="metric-valid" class="text-2xl font-black text-emerald-400 mt-1">0</div>
+          </div>
+          <div class="bg-amber-950/20 p-4 rounded-xl border border-amber-900/30">
+            <div class="text-xs text-amber-400 font-medium">Risky / Catch-All</div>
+            <div id="metric-risky" class="text-2xl font-black text-amber-400 mt-1">0</div>
+          </div>
+          <div class="bg-rose-950/20 p-4 rounded-xl border border-rose-900/30">
+            <div class="text-xs text-rose-400 font-medium">Invalid / Dead</div>
+            <div id="metric-invalid" class="text-2xl font-black text-rose-400 mt-1">0</div>
+          </div>
+        </div>
+
+        <!-- Preview Table -->
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="w-full text-left text-xs text-slate-300">
+            <thead class="bg-slate-950 text-slate-400 font-mono uppercase text-[10px] border-b border-slate-800">
+              <tr>
+                <th class="p-3">Email</th>
+                <th class="p-3">Status</th>
+                <th class="p-3">Score</th>
+                <th class="p-3">MX Check</th>
+                <th class="p-3">Disposable</th>
+                <th class="p-3">Reason</th>
+              </tr>
+            </thead>
+            <tbody id="bulk-preview-tbody" class="divide-y divide-slate-800/60 font-mono">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- TAB 3: DEVELOPER API PLAYGROUND -->
+    <!-- ========================================== -->
+    <section id="tab-api" class="tab-content hidden transition-all duration-300">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-3">
+          Developer <span class="bg-gradient-to-r from-purple-400 to-pink-300 bg-clip-text text-transparent">REST API</span>
+        </h1>
+        <p class="text-slate-400 text-sm sm:text-base">
+          Integrate real-time email verification directly into your registration forms, CRM, or SaaS backend.
+        </p>
+      </div>
+
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-xl shadow-2xl space-y-6">
+        
+        <!-- Endpoint Pill -->
+        <div class="flex items-center gap-3 bg-slate-950 p-3 rounded-xl border border-slate-800 font-mono text-xs">
+          <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 font-bold">POST</span>
+          <span class="text-slate-300">http://127.0.0.1:8000/api/verify</span>
+        </div>
+
+        <!-- Code Snippet Tabs -->
+        <div>
+          <div class="flex items-center gap-2 border-b border-slate-800 mb-3 text-xs font-mono">
+            <button onclick="showApiCode('curl')" id="btn-api-curl" class="api-lang-btn px-3 py-1.5 text-white border-b-2 border-purple-500">cURL</button>
+            <button onclick="showApiCode('python')" id="btn-api-python" class="api-lang-btn px-3 py-1.5 text-slate-400 hover:text-white">Python</button>
+            <button onclick="showApiCode('js')" id="btn-api-js" class="api-lang-btn px-3 py-1.5 text-slate-400 hover:text-white">JavaScript (Fetch)</button>
+          </div>
+
+          <div class="relative bg-slate-950 rounded-xl p-4 border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto">
+            <pre id="api-code-block">curl -X POST "http://127.0.0.1:8000/api/verify" \
+  -H "Content-Type: application/json" \
+  -d '{"email": "support@google.com", "check_smtp": true}'</pre>
+            <button onclick="copyApiSnippet()" class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] flex items-center gap-1 transition-colors">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- Sample JSON Response -->
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Example JSON Response:</div>
+          <div class="bg-slate-950 rounded-xl p-4 border border-slate-800 font-mono text-xs text-emerald-400 overflow-x-auto">
+<pre>{
+  "email": "support@google.com",
+  "username": "support",
+  "domain": "google.com",
+  "status": "VALID",
+  "score": 90,
+  "syntax_valid": true,
+  "mx_records_found": true,
+  "mx_host": "smtp.google.com",
+  "is_disposable": false,
+  "is_role_account": true,
+  "is_free_email": false,
+  "is_catch_all": false,
+  "mailbox_exists": true,
+  "smtp_checked": true,
+  "did_you_mean": null,
+  "reason": "Email address is valid and mailbox exists."
+}</pre>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  <!-- Enterprise Engine Settings Modal -->
+  <div id="engine-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="sliders" class="w-5 h-5 text-emerald-400"></i>
+          <h3 class="font-bold text-white text-base">Verification Engine Settings</h3>
+        </div>
+        <button onclick="toggleEngineModal()" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <label class="block text-xs font-semibold text-slate-300">Select Active Verification Engine:</label>
+        
+        <!-- Option 1: Native Smart Engine -->
+        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-800 hover:border-emerald-500/50 bg-slate-950/60 cursor-pointer">
+          <input type="radio" name="engine_choice" value="native" checked onchange="handleEngineChange()" class="mt-1 text-emerald-500 focus:ring-emerald-500">
+          <div>
+            <div class="text-sm font-bold text-white flex items-center gap-1.5">
+              JayVerify Smart Engine <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-400 font-bold">100% FREE</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-0.5">RFC 3463 Enhanced SMTP status parser + Live DNS MX + Spamhaus Challenge Filter.</p>
+          </div>
+        </label>
+
+        <!-- Option 2: Verifalia Cloud Server -->
+        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-800 hover:border-emerald-500/50 bg-slate-950/60 cursor-pointer">
+          <input type="radio" name="engine_choice" value="verifalia" onchange="handleEngineChange()" class="mt-1 text-emerald-500 focus:ring-emerald-500">
+          <div class="w-full">
+            <div class="text-sm font-bold text-white flex items-center justify-between">
+              <span>Verifalia Cloud Server</span>
+              <span class="text-[10px] text-emerald-400 font-mono">verifalia.com</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-0.5">Direct connection to Verifalia's official cluster (100% Verifalia Parity).</p>
+            <div id="verifalia-api-field" class="hidden mt-2">
+              <input type="text" id="verifalia-key-input" placeholder="Enter Verifalia API Key (or username:password)..." class="w-full bg-slate-900 border border-slate-700 text-xs px-3 py-2 rounded-lg text-white outline-none focus:border-emerald-500">
+            </div>
+          </div>
+        </label>
+
+        <!-- Option 3: ZeroBounce Cloud -->
+        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-800 hover:border-purple-500/50 bg-slate-950/60 cursor-pointer">
+          <input type="radio" name="engine_choice" value="zerobounce" onchange="handleEngineChange()" class="mt-1 text-purple-500 focus:ring-purple-500">
+          <div class="w-full">
+            <div class="text-sm font-bold text-white flex items-center justify-between">
+              <span>ZeroBounce Cloud Server</span>
+              <span class="text-[10px] text-purple-400 font-mono">zerobounce.net</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-0.5">Direct connection to ZeroBounce's official cloud cluster.</p>
+            <div id="zerobounce-api-field" class="hidden mt-2">
+              <input type="text" id="zerobounce-key-input" placeholder="Enter ZeroBounce API Key..." class="w-full bg-slate-900 border border-slate-700 text-xs px-3 py-2 rounded-lg text-white outline-none focus:border-purple-500">
+            </div>
+          </div>
+        </label>
+
+        <!-- Option 4: Hunter.io Cloud -->
+        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-800 hover:border-blue-500/50 bg-slate-950/60 cursor-pointer">
+          <input type="radio" name="engine_choice" value="hunter" onchange="handleEngineChange()" class="mt-1 text-blue-500 focus:ring-blue-500">
+          <div class="w-full">
+            <div class="text-sm font-bold text-white flex items-center justify-between">
+              <span>Hunter.io Cloud Server</span>
+              <span class="text-[10px] text-blue-400 font-mono">hunter.io</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-0.5">Direct connection to Hunter.io's email verifier API.</p>
+            <div id="hunter-api-field" class="hidden mt-2">
+              <input type="text" id="hunter-key-input" placeholder="Enter Hunter.io API Key..." class="w-full bg-slate-900 border border-slate-700 text-xs px-3 py-2 rounded-lg text-white outline-none focus:border-blue-500">
+            </div>
+          </div>
+        </label>
+      </div>
+
+      <div class="pt-3 border-t border-slate-800 flex justify-end gap-2">
+        <button onclick="saveEngineSettings()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-xs transition-colors">
+          Save Settings
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center text-xs text-slate-500 py-8 border-t border-slate-900 mt-12">
+    JayVerify Pro &bull; ZeroBounce / Hunter / Verifalia Alternative &bull; Real-Time Email Deliverability Engine
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+  <script>
+    // Initialize icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>
